@@ -1,6 +1,7 @@
 import React from 'react';
 import './SettingsView.css';
 import { AppSettings, LineSpacing, ReadingMode, TEXT_SIZES } from '../lib/storage';
+import { SUPPORT_LINKS } from '../lib/support';
 import { FEEDBACK_EMAIL, FEEDBACK_MAILTO } from '../../main/feedback';
 
 interface SettingsViewProps {
@@ -62,6 +63,23 @@ export default function SettingsView({ settings, onSettingsChange, onToast }: Se
                     <button type="button" className="backup-button contact-copy-btn" onClick={() => void copyEmail()}>
                         Copy email
                     </button>
+                </div>
+            </section>
+
+            <section className="settings-section contact-section" aria-labelledby="support-title">
+                <h2 className="section-title" id="support-title">Support this app</h2>
+                <p className="contact-text">If this app helps you, you can support its development:</p>
+                <div className="contact-row">
+                    {SUPPORT_LINKS.map((l) => (
+                        <button
+                            key={l.id}
+                            type="button"
+                            className="backup-button"
+                            onClick={() => void window.electronAPI.openExternal(l.url)}
+                        >
+                            {l.label}
+                        </button>
+                    ))}
                 </div>
             </section>
 

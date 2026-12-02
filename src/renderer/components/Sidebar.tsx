@@ -1,4 +1,5 @@
 import './Sidebar.css';
+import { SUPPORT_LINKS } from '../lib/support';
 
 type View = 'daily' | 'bible' | 'search' | 'favorites' | 'plans' | 'studies' | 'settings';
 
@@ -36,6 +37,21 @@ export default function Sidebar({ currentView, onNavigate }: SidebarProps) {
                     </li>
                 ))}
             </ul>
+            <div className="sidebar-support">
+                <p className="sidebar-support-title" id="sidebar-support-title">Support this app</p>
+                <div className="sidebar-support-links" role="group" aria-labelledby="sidebar-support-title">
+                    {SUPPORT_LINKS.map((l) => (
+                        <button
+                            key={l.id}
+                            type="button"
+                            className="sidebar-support-btn"
+                            onClick={() => void window.electronAPI.openExternal(l.url)}
+                        >
+                            {l.label}
+                        </button>
+                    ))}
+                </div>
+            </div>
         </nav>
     );
 }
