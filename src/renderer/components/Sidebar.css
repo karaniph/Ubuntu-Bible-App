@@ -58,25 +58,43 @@
 .nav-icon {
   font-size: 1.1rem;
 }
-
-.sidebar-footer {
-  padding: 16px 20px;
+.sidebar-support {
+  flex-shrink: 0;
+  max-height: 40%;
+  overflow-y: auto;
+  padding: 16px 12px;
   border-top: 1px solid var(--border-subtle);
 }
-
-.support-link {
-  display: block;
-  text-align: center;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: var(--accent-muted);
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
+.sidebar-support-title {
+  margin: 0 0 8px 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
-
-.support-link:hover {
-  background: var(--accent);
-  color: var(--bg-primary);
+.sidebar-support-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sidebar-support-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-primary, transparent);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.sidebar-support-btn:hover {
+  background: var(--accent-muted);
+}
+.sidebar-support-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

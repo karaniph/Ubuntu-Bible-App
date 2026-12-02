@@ -1,6 +1,8 @@
 import './Sidebar.css';
+import { SUPPORT_LINKS } from '../lib/support';
+import { SupportIcon } from '../lib/SupportIcon';
 
-type View = 'daily' | 'bible' | 'search' | 'favorites' | 'plans' | 'settings';
+type View = 'daily' | 'bible' | 'search' | 'favorites' | 'plans' | 'studies' | 'settings';
 
 interface SidebarProps {
     currentView: View;
@@ -13,6 +15,7 @@ const navItems: { view: View; label: string; icon: string }[] = [
     { view: 'favorites', label: 'Favorites', icon: '⭐' },
     { view: 'search', label: 'Search', icon: '🔍' },
     { view: 'plans', label: 'Plans', icon: '📚' },
+    { view: 'studies', label: 'Studies', icon: '📝' },
     { view: 'settings', label: 'Settings', icon: '⚙️' },
 ];
 
@@ -35,17 +38,22 @@ export default function Sidebar({ currentView, onNavigate }: SidebarProps) {
                     </li>
                 ))}
             </ul>
-            <div className="sidebar-footer">
-                <a
-                    href="https://buymeacoffee.com/karaniph"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        window.electronAPI.openExternal('https://buymeacoffee.com/karaniph');
-                    }}
-                    className="support-link"
-                >
-                    ☕ Support
-                </a>
+            <div className="sidebar-support">
+                <p className="sidebar-support-title" id="sidebar-support-title">Support this app</p>
+                <div className="sidebar-support-links" role="group" aria-labelledby="sidebar-support-title">
+                    {SUPPORT_LINKS.map((l) => (
+                        <button
+                            key={l.id}
+                            type="button"
+                            className="sidebar-support-btn"
+                            aria-label={`${l.label} (opens in your browser)`}
+                            onClick={() => void window.electronAPI.openExternal(l.url)}
+                        >
+                            <SupportIcon id={l.id} />
+                            <span>{l.label}</span>
+                        </button>
+                    ))}
+                </div>
             </div>
         </nav>
     );
