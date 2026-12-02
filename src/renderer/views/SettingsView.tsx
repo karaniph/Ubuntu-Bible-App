@@ -2,6 +2,7 @@ import React from 'react';
 import './SettingsView.css';
 import { AppSettings, LineSpacing, ReadingMode, TEXT_SIZES } from '../lib/storage';
 import { SUPPORT_LINKS } from '../lib/support';
+import { SupportIcon } from '../lib/SupportIcon';
 import { FEEDBACK_EMAIL, FEEDBACK_MAILTO } from '../../main/feedback';
 
 interface SettingsViewProps {
@@ -74,10 +75,12 @@ export default function SettingsView({ settings, onSettingsChange, onToast }: Se
                         <button
                             key={l.id}
                             type="button"
-                            className="backup-button"
+                            className="backup-button support-btn"
+                            aria-label={`${l.label} (opens in your browser)`}
                             onClick={() => void window.electronAPI.openExternal(l.url)}
                         >
-                            {l.label}
+                            <SupportIcon id={l.id} />
+                            <span>{l.label}</span>
                         </button>
                     ))}
                 </div>

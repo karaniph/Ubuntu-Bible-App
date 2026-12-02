@@ -234,3 +234,12 @@
     accent-color: var(--accent);
     cursor: pointer;
 }
+
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.support-icon {
+  flex-shrink: 0;
+}

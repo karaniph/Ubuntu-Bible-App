@@ -1,5 +1,6 @@
 import './Sidebar.css';
 import { SUPPORT_LINKS } from '../lib/support';
+import { SupportIcon } from '../lib/SupportIcon';
 
 type View = 'daily' | 'bible' | 'search' | 'favorites' | 'plans' | 'studies' | 'settings';
 
@@ -45,9 +46,11 @@ export default function Sidebar({ currentView, onNavigate }: SidebarProps) {
                             key={l.id}
                             type="button"
                             className="sidebar-support-btn"
+                            aria-label={`${l.label} (opens in your browser)`}
                             onClick={() => void window.electronAPI.openExternal(l.url)}
                         >
-                            {l.label}
+                            <SupportIcon id={l.id} />
+                            <span>{l.label}</span>
                         </button>
                     ))}
                 </div>
