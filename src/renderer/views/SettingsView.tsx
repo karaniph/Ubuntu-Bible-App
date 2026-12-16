@@ -68,8 +68,8 @@ export default function SettingsView({ settings, onSettingsChange, onToast }: Se
             </section>
 
             <section className="settings-section contact-section" aria-labelledby="support-title">
-                <h2 className="section-title" id="support-title">Support this app</h2>
-                <p className="contact-text">If this app helps you, you can support its development:</p>
+                <h2 className="section-title" id="support-title">Partner with the Bible App</h2>
+                <p className="contact-text">Our Bible app already brings God's Word to people online. With your partnership, we can go further: distributing physical Bibles, sharing the Good News, and carrying out outreach and evangelism across borders. Will you partner with us to reach more people?</p>
                 <div className="contact-row">
                     {SUPPORT_LINKS.map((l) => (
                         <button

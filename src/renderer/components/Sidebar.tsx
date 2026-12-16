@@ -39,7 +39,7 @@ export default function Sidebar({ currentView, onNavigate }: SidebarProps) {
                 ))}
             </ul>
             <div className="sidebar-support">
-                <p className="sidebar-support-title" id="sidebar-support-title">Support this app</p>
+                <p className="sidebar-support-title" id="sidebar-support-title">Partner with the Bible App</p>
                 <div className="sidebar-support-links" role="group" aria-labelledby="sidebar-support-title">
                     {SUPPORT_LINKS.map((l) => (
                         <button

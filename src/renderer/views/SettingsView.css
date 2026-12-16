@@ -119,6 +119,8 @@
 .contact-text {
     color: var(--text-primary);
     margin: 0 0 8px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
 }
 
 .contact-row {
