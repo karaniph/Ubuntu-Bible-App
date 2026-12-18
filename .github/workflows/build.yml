@@ -97,6 +97,18 @@ jobs:
         snap: ${{ steps.snapfile.outputs.path }}
         release: stable
 
+    # Extra Linux x64 tar.gz for the AUR package (packaging/aur). Runs after the
+    # Snap steps so it never affects Snap building or publishing.
+    - name: Build Linux tar.gz (AUR)
+      run: npm run electron:build:tar
+
+    - name: Upload Linux tar.gz artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: bible-app-linux-x64-tar
+        path: dist/bible-app-*-linux-x64.tar.gz
+        if-no-files-found: error
+
   # ── Windows (Microsoft Store via MSIX/AppX) ──────────────────────────────────
   build-windows:
     name: Build Windows AppX
