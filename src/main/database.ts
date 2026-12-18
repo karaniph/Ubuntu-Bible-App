@@ -22,6 +22,7 @@ async function copyDbAtomically(sourceDbPath: string, destDbPath: string) {
     await fs.promises.mkdir(path.dirname(destDbPath), { recursive: true });
     await fs.promises.copyFile(sourceDbPath, tmpPath);
     await fs.promises.rename(tmpPath, destDbPath);
+    await fs.promises.chmod(destDbPath, 0o600);
 }
 
 function openValidatedDatabase(dbPath: string): Database.Database {
