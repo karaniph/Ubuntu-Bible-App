@@ -100,11 +100,19 @@ jobs:
     # Downloadable Linux x64 packages (AppImage, .deb, .rpm) for the GitHub
     # release page. Runs after the Snap steps so it never affects Snap
     # building or publishing.
+    # The fpm bundled with electron-builder 24 (1.9.3) cannot build rpms with
+    # rpm 4.20+ (the ubuntu-26.04 runner has rpm 6): rpmbuild ignores its
+    # buildroot and fails with "File not found". fpm 1.16+ fixes this, so
+    # install it and tell electron-builder to use it (USE_SYSTEM_FPM).
     - name: Install rpm tooling
-      run: sudo apt-get update && sudo apt-get install -y rpm
+      run: |
+        sudo apt-get update && sudo apt-get install -y rpm ruby
+        sudo gem install --no-document fpm -v 1.17.0
 
     - name: Build Linux packages (AppImage, deb, rpm)
       run: npm run electron:build:linux
+      env:
+        USE_SYSTEM_FPM: 'true'
 
     - name: Upload Linux packages artifact
       uses: actions/upload-artifact@v4

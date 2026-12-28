@@ -80,7 +80,7 @@ npm run electron:build
 ```bash
 npm run electron:build:linux
 ```
-Writes `bible-app-<version>-x86_64.AppImage`, `bible-app-<version>-amd64.deb` and `bible-app-<version>-x86_64.rpm` to `dist/`. Building the .rpm needs the `rpm` package (`sudo apt install rpm`). CI builds all three in the `build-linux` job and uploads them as the `bible-app-linux-x64-packages` artifact; they are not published anywhere automatically.
+Writes `bible-app-<version>-x86_64.AppImage`, `bible-app-<version>-amd64.deb` and `bible-app-<version>-x86_64.rpm` to `dist/`. Building the .rpm needs the `rpm` package (`sudo apt install rpm`). With rpm 4.20 or newer (Ubuntu 25.04+, Fedora 41+), the fpm bundled with electron-builder fails with `rpmbuild failed`; install fpm 1.16+ (`sudo gem install fpm`) and run `USE_SYSTEM_FPM=true npm run electron:build:linux`. CI builds all three in the `build-linux` job and uploads them as the `bible-app-linux-x64-packages` artifact; they are not published anywhere automatically.
 
 ### Windows (AppX / MSIX for Microsoft Store)
 ```bash
