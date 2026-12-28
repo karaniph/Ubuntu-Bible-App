@@ -97,6 +97,25 @@ jobs:
         snap: ${{ steps.snapfile.outputs.path }}
         release: stable
 
+    # Downloadable Linux x64 packages (AppImage, .deb, .rpm) for the GitHub
+    # release page. Runs after the Snap steps so it never affects Snap
+    # building or publishing.
+    - name: Install rpm tooling
+      run: sudo apt-get update && sudo apt-get install -y rpm
+
+    - name: Build Linux packages (AppImage, deb, rpm)
+      run: npm run electron:build:linux
+
+    - name: Upload Linux packages artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: bible-app-linux-x64-packages
+        path: |
+          dist/bible-app-*-x86_64.AppImage
+          dist/bible-app-*-amd64.deb
+          dist/bible-app-*-x86_64.rpm
+        if-no-files-found: error
+
   # ── Windows (Microsoft Store via MSIX/AppX) ──────────────────────────────────
   build-windows:
     name: Build Windows AppX
