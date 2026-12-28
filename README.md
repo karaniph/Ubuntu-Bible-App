@@ -31,6 +31,37 @@ sudo snap install bible-app
 
 ### Microsoft Store (Windows)
 Search for **Bible App** in the Microsoft Store, or install directly from the Store link once published.
+### Linux downloads (AppImage, .deb, .rpm)
+Download one file from the [Releases page](https://github.com/karaniph/Ubuntu-Bible-App/releases):
+- **Ubuntu, Linux Mint, Debian:** `bible-app-<version>-amd64.deb`. Install it with `sudo apt install ./bible-app-<version>-amd64.deb`, then open **Bible App** from the app menu.
+- **Fedora, openSUSE:** `bible-app-<version>-x86_64.rpm`. Install it with `sudo dnf install ./bible-app-<version>-x86_64.rpm` (or `sudo zypper install ...`).
+- **Any other 64-bit Linux:** `bible-app-<version>-x86_64.AppImage`. This is a single file that runs without installing: make it executable (`chmod +x bible-app-*.AppImage`) and run it. It needs FUSE 2; on Ubuntu 24.04 and later install it once with `sudo apt install libfuse2t64` (`libfuse2` on Ubuntu 22.04).
+
+> **Ubuntu 23.10 and later: use the .deb, not the AppImage.**
+> On these Ubuntu versions the AppImage closes straight away when you open it.
+> Ubuntu's security system (AppArmor) blocks a feature called "user
+> namespaces" that the app's built-in security sandbox needs, and an AppImage
+> cannot work around that by itself. The .deb installs the sandbox in a way
+> that does not need user namespaces, so it works normally. Fedora, Debian and
+> other systems are not affected.
+>
+> **Optional, if you want to keep using the AppImage on Ubuntu:** a one-time
+> setup (needs your password) lets the AppImage use user namespaces, so the
+> sandbox stays on. Put the AppImage in the `Applications` folder in your home
+> folder (`~/Applications/`), keep its original file name, then run:
+>
+> ```bash
+> sudo tee /etc/apparmor.d/bible-app-appimage > /dev/null <<'EOF'
+> abi <abi/4.0>,
+> include <tunables/global>
+> profile bible-app-appimage /home/*/Applications/bible-app-*.AppImage flags=(unconfined) {
+>   userns,
+> }
+> EOF
+> sudo apparmor_parser -r /etc/apparmor.d/bible-app-appimage
+> ```
+>
+> To undo it: `sudo apparmor_parser -R /etc/apparmor.d/bible-app-appimage && sudo rm /etc/apparmor.d/bible-app-appimage`.
 
 ### From Source
 ```bash
@@ -44,6 +75,12 @@ npm run electron:dev
 ```bash
 npm run electron:build
 ```
+
+### Linux (AppImage, .deb, .rpm)
+```bash
+npm run electron:build:linux
+```
+Writes `bible-app-<version>-x86_64.AppImage`, `bible-app-<version>-amd64.deb` and `bible-app-<version>-x86_64.rpm` to `dist/`. Building the .rpm needs the `rpm` package (`sudo apt install rpm`). CI builds all three in the `build-linux` job and uploads them as the `bible-app-linux-x64-packages` artifact; they are not published anywhere automatically.
 
 ### Windows (AppX / MSIX for Microsoft Store)
 ```bash
